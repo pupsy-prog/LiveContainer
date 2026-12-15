@@ -60,7 +60,7 @@ def update_json_file_release(repo_url, json_file, latest_release):
 
     app = data["apps"][0]
 
-    with open("LiveContainer/Info.plist", 'rb') as infile:
+    with open("IcContainer/Info.plist", 'rb') as infile:
         info_plist = plistlib.load(infile)
     full_version = info_plist["CFBundleVersion"]
 
@@ -76,7 +76,7 @@ def update_json_file_release(repo_url, json_file, latest_release):
     download_url = None
     size = None
     for asset in assets:
-        if asset["name"] == f"LiveContainer.ipa":
+        if asset["name"] == f"IcContainer.ipa":
             download_url = asset["browser_download_url"]
             size = asset["size"]
             break
@@ -114,14 +114,14 @@ def update_json_file_release(repo_url, json_file, latest_release):
     date_string = date_obj.strftime("%d/%m/%y")
     news_entry = {
         "appID": "com.kdt.livecontainer",
-        "caption": f"Update of LiveContainer just got released!",
+        "caption": f"Update of IcContainer just got released!",
         "date": latest_release["published_at"],
         "identifier": news_identifier,
-        "imageURL": "https://raw.githubusercontent.com/LiveContainer/LiveContainer/main/screenshots/release.png",
+        "imageURL": "https://raw.githubusercontent.com/LiveContainer/IcContainer/main/screenshots/release.png",
         "notify": True,
         "tintColor": "#0784FC",
-        "title": f"{full_version} - LiveContainer  {date_string}",
-        "url": f"https://github.com/LiveContainer/LiveContainer/releases/tag/{tag}"
+        "title": f"{full_version} - IcContainer  {date_string}",
+        "url": f"https://github.com/LiveContainer/IcContainer/releases/tag/{tag}"
     }
 
     news_entry_exists = any(item["identifier"] == news_identifier for item in data["news"])
@@ -153,7 +153,7 @@ def update_json_file_nightly(json_file, nightly_release):
 
     app = data["apps"][0]
 
-    with open("LiveContainer/Info.plist", 'rb') as infile:
+    with open("IcContainer/Info.plist", 'rb') as infile:
         info_plist = plistlib.load(infile)
     full_version = info_plist["CFBundleVersion"]
     tag = nightly_release["tag_name"]
@@ -166,7 +166,7 @@ def update_json_file_nightly(json_file, nightly_release):
     commit_msg = os.environ.get("commit_msg", "").strip()
 
     description = f"""\
-Nightly build from [{commit_sha}](https://github.com/LiveContainer/LiveContainer/commit/{commit_sha}):\
+Nightly build from [{commit_sha}](https://github.com/LiveContainer/IcContainer/commit/{commit_sha}):\
  {commit_msg}
 
 This is a nightly release [created automatically with GitHub Actions workflow]({nightly_link}).
@@ -177,7 +177,7 @@ This is a nightly release [created automatically with GitHub Actions workflow]({
     download_url = None
     size = None
     for asset in assets:
-        if asset["name"] == f"LiveContainer.ipa":
+        if asset["name"] == f"IcContainer.ipa":
             download_url = asset["browser_download_url"]
             size = asset["size"]
             break
@@ -238,7 +238,7 @@ def update_json_file_release_ss_lc(repo_url, json_file, latest_release, is_night
 
     app = data["apps"][0]
 
-    with open("LiveContainer/Info.plist", 'rb') as infile:
+    with open("IcContainer/Info.plist", 'rb') as infile:
         info_plist = plistlib.load(infile)
     full_version = info_plist["CFBundleVersion"]
 
@@ -251,14 +251,14 @@ def update_json_file_release_ss_lc(repo_url, json_file, latest_release, is_night
     commit_msg = os.environ.get("commit_msg", "").strip()
 
     description = f"""\
-Nightly build from [{commit_sha}](https://github.com/LiveContainer/LiveContainer/commit/{commit_sha}):\
+Nightly build from [{commit_sha}](https://github.com/LiveContainer/IcContainer/commit/{commit_sha}):\
  {commit_msg}
     """
     assets = latest_release.get("assets", [])
     download_url = None
     size = None
     for asset in assets:
-        if asset["name"] == f"LiveContainer+SideStore.ipa":
+        if asset["name"] == f"IcContainer+SideStore.ipa":
             download_url = asset["browser_download_url"]
             size = asset["size"]
             break
@@ -303,14 +303,14 @@ Nightly build from [{commit_sha}](https://github.com/LiveContainer/LiveContainer
         date_string = date_obj.strftime("%d/%m/%y")
         news_entry = {
             "appID": "com.kdt.livecontainer",
-            "caption": f"Update of LiveContainer just got released!",
+            "caption": f"Update of IcContainer just got released!",
             "date": latest_release["published_at"],
             "identifier": news_identifier,
-            "imageURL": "https://raw.githubusercontent.com/LiveContainer/LiveContainer/main/screenshots/release.png",
+            "imageURL": "https://raw.githubusercontent.com/LiveContainer/IcContainer/main/screenshots/release.png",
             "notify": True,
             "tintColor": "#0784FC",
-            "title": f"{full_version} - LiveContainer  {date_string}",
-            "url": f"https://github.com/LiveContainer/LiveContainer/releases/tag/{tag}"
+            "title": f"{full_version} - IcContainer  {date_string}",
+            "url": f"https://github.com/LiveContainer/IcContainer/releases/tag/{tag}"
         }
 
         news_entry_exists = any(item["identifier"] == news_identifier for item in data["news"])
@@ -332,7 +332,7 @@ Nightly build from [{commit_sha}](https://github.com/LiveContainer/LiveContainer
 
 
 def main():
-    repo_url = "LiveContainer/LiveContainer"
+    repo_url = "IcContainer/IcContainer"
     is_nightly = "NIGHTLY_LINK" in os.environ
 
     try:

@@ -1,12 +1,12 @@
 //
 //  main.m
-//  LiveContainer
+//  IcContainer
 //
 //  Created by s s on 2026/2/17.
 //
 #import "LCShareExtensionLauncher.h"
-#import "../LiveContainer/utils.h"
-#import "../LiveContainer/UIKitPrivate.h"
+#import "../IcContainer/utils.h"
+#import "../IcContainer/UIKitPrivate.h"
 
 static Class LSApplicationWorkspaceClass;
 static Class _LSOpenConfigurationClass;

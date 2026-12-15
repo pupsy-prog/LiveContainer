@@ -21,7 +21,7 @@ final class ShareExtensionViewModel: ObservableObject {
 
     init() {
         sharedDefaults = UserDefaults(suiteName: LCSharedUtils.appGroupID())
-        appGroupRootURL = LCSharedUtils.appGroupPath()?.appendingPathComponent("LiveContainer")
+        appGroupRootURL = LCSharedUtils.appGroupPath()?.appendingPathComponent("IcContainer")
         privateDocURL = Self.resolvePrivateDocURL(sharedDefaults: sharedDefaults)
         privateDocAccessing = privateDocURL != nil
         reloadApps()
@@ -444,7 +444,7 @@ final class ShareExtensionViewModel: ObservableObject {
         return ext == "ipa" || ext == "tipa"
     }
 
-    func installSharedFileInLiveContainer(context: NSExtensionContext?) async {
+    func installSharedFileInIcContainer(context: NSExtensionContext?) async {
         if isLaunching {
             return
         }

@@ -1,7 +1,7 @@
 @import UIKit;
 #import "LCSharedUtils.h"
 #import "UIKitPrivate.h"
-#import "../LiveContainer/utils.h"
+#import "../IcContainer/utils.h"
 #import <LocalAuthentication/LocalAuthentication.h>
 #import "Localization.h"
 
@@ -45,7 +45,7 @@ static void UIKitGuestHooksInit() {
 NSString* findDefaultContainerWithBundleId(NSString* bundleId) {
     // find app's default container
     NSString *appGroupPath = [NSUserDefaults lcAppGroupPath];
-    NSString* appGroupFolder = [appGroupPath stringByAppendingPathComponent:@"LiveContainer"];
+    NSString* appGroupFolder = [appGroupPath stringByAppendingPathComponent:@"IcContainer"];
     
     NSString* bundleInfoPath = [NSString stringWithFormat:@"%@/Applications/%@/LCAppInfo.plist", appGroupFolder, bundleId];
     NSDictionary* infoDict = [NSDictionary dictionaryWithContentsOfFile:bundleInfoPath];
@@ -82,7 +82,7 @@ void forEachInstalledNotCurrentLC(BOOL isFree, void (^block)(NSString* scheme, B
 void LCShowSwitchAppConfirmation(NSURL *url, NSString* bundleId, bool isSharedApp) {
     NSURLComponents* newUrlComp = [NSURLComponents componentsWithURL:url resolvingAgainstBaseURL:NO];
     
-    // check if there's any free LiveContainer to run the app
+    // check if there's any free IcContainer to run the app
     if(isSharedApp) {
         __block BOOL anotherLCLaunched = false;
         forEachInstalledNotCurrentLC(YES, ^(NSString * scheme, BOOL* isBreak) {
@@ -105,7 +105,7 @@ void LCShowSwitchAppConfirmation(NSURL *url, NSString* bundleId, bool isSharedAp
 
     NSString *message = [@"lc.guestTweak.appSwitchTip %@" localizeWithFormat:bundleId];
     UIWindow *window = [[UIWindow alloc] initWithFrame:UIScreen.mainScreen.bounds];
-    UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"LiveContainer" message:message preferredStyle:UIAlertControllerStyleAlert];
+    UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"IcContainer" message:message preferredStyle:UIAlertControllerStyleAlert];
     UIAlertAction* okAction = [UIAlertAction actionWithTitle:@"lc.common.ok".loc style:UIAlertActionStyleDefault handler:^(UIAlertAction * action) {
         [NSUserDefaults.lcUserDefaults setBool:NO forKey:@"LCOpenSideStore"];
         [NSClassFromString(@"LCSharedUtils") launchToGuestAppWithURL:url];
@@ -138,7 +138,7 @@ void LCShowSwitchAppConfirmation(NSURL *url, NSString* bundleId, bool isSharedAp
 
 void LCShowAlert(NSString* message) {
     UIWindow *window = [[UIWindow alloc] initWithFrame:UIScreen.mainScreen.bounds];
-    UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"LiveContainer" message:message preferredStyle:UIAlertControllerStyleAlert];
+    UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"IcContainer" message:message preferredStyle:UIAlertControllerStyleAlert];
     UIAlertAction* okAction = [UIAlertAction actionWithTitle:@"lc.common.ok".loc style:UIAlertActionStyleDefault handler:^(UIAlertAction * action) {
         window.windowScene = nil;
     }];
@@ -206,7 +206,7 @@ void LCOpenWebPage(NSString* webPageUrlString, NSString* originalUrl) {
     
     NSString *message = @"lc.guestTweak.openWebPageTip".loc;
     UIWindow *window = [[UIWindow alloc] initWithFrame:UIScreen.mainScreen.bounds];
-    UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"LiveContainer" message:message preferredStyle:UIAlertControllerStyleAlert];
+    UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"IcContainer" message:message preferredStyle:UIAlertControllerStyleAlert];
     UIAlertAction* okAction = [UIAlertAction actionWithTitle:@"lc.common.ok".loc style:UIAlertActionStyleDefault handler:^(UIAlertAction * action) {
         [NSClassFromString(@"LCSharedUtils") setWebPageUrlForNextLaunch:webPageUrlString];
         [NSClassFromString(@"LCSharedUtils") launchToGuestAppWithClassicMode:0];
@@ -249,7 +249,7 @@ void LCOpenSideStoreURL(NSURL* sidestoreUrl) {
     }
     NSString *message = [@"lc.guestTweak.appSwitchTip %@" localizeWithFormat:@"SideStore"];
     UIWindow *window = [[UIWindow alloc] initWithFrame:UIScreen.mainScreen.bounds];
-    UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"LiveContainer" message:message preferredStyle:UIAlertControllerStyleAlert];
+    UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"IcContainer" message:message preferredStyle:UIAlertControllerStyleAlert];
     UIAlertAction* okAction = [UIAlertAction actionWithTitle:@"lc.common.ok".loc style:UIAlertActionStyleDefault handler:^(UIAlertAction * action) {
         [NSUserDefaults.lcUserDefaults setObject:sidestoreUrl.absoluteString forKey:@"launchAppUrlScheme"];
         [NSUserDefaults.lcUserDefaults setObject:@"builtinSideStore" forKey:@"selected"];
@@ -300,7 +300,7 @@ void authenticateUser(void (^completion)(BOOL success, NSError *error)) {
     }
 }
 
-void handleLiveContainerLaunch(NSString* bundleName, NSString* containerFolderName, NSURL* url) {
+void handleIcContainerLaunch(NSString* bundleName, NSString* containerFolderName, NSURL* url) {
     // check if there are other LCs is running this app
         NSString* runningLC = [NSClassFromString(@"LCSharedUtils") getContainerUsingLCSchemeWithFolderName:containerFolderName];
         // the app is running in an lc, that lc is not me, also is not my avatar
@@ -455,9 +455,9 @@ static LCControlAppURLHandling LCHandleControlAppURL(NSURL *url, NSString** modi
             }
         }
         
-        // launch to LiveContainerUI
+        // launch to IcContainerUI
         if([bundleName isEqualToString:@"ui"]) {
-            LCShowSwitchAppConfirmation(url, @"LiveContainer", false);
+            LCShowSwitchAppConfirmation(url, @"IcContainer", false);
             return LCControlAppURLHandlingStop;
         }
         
@@ -482,7 +482,7 @@ static LCControlAppURLHandling LCHandleControlAppURL(NSURL *url, NSString** modi
                 LCShowSwitchAppConfirmation(url, @"SideStore", NO);
                 return LCControlAppURLHandlingStop;
             }
-            handleLiveContainerLaunch(bundleName, containerFolderName, url);
+            handleIcContainerLaunch(bundleName, containerFolderName, url);
         }
         
         return LCControlAppURLHandlingStop;
@@ -519,7 +519,7 @@ static LCControlAppURLHandling LCHandleControlAppURL(NSURL *url, NSString** modi
 }
 
 // Handler for AppDelegate
-@implementation UIApplication(LiveContainerHook)
+@implementation UIApplication(IcContainerHook)
 - (void)hook__applicationOpenURLAction:(id)action payload:(NSDictionary *)payload origin:(id)origin {
     NSURL *url = [NSURL URLWithString:payload[UIApplicationLaunchOptionsURLKey]];
     NSString* replacementURLString = nil;
@@ -664,7 +664,7 @@ static LCControlAppURLHandling LCHandleControlAppURL(NSURL *url, NSString** modi
 @end
 
 // Handler for SceneDelegate
-@implementation UIScene(LiveContainerHook)
+@implementation UIScene(IcContainerHook)
 - (void)hook_scene:(id)scene didReceiveActions:(NSSet *)actions fromTransitionContext:(id)context {
     UIOpenURLAction *urlAction = nil;
     for (id obj in actions.allObjects) {
@@ -714,7 +714,7 @@ static LCControlAppURLHandling LCHandleControlAppURL(NSURL *url, NSString** modi
 }
 @end
 
-@implementation FBSSceneParameters(LiveContainerHook)
+@implementation FBSSceneParameters(IcContainerHook)
 - (instancetype)hook_initWithXPCDictionary:(NSDictionary*)dict {
 
     FBSSceneParameters* ans = [self hook_initWithXPCDictionary:dict];
@@ -730,7 +730,7 @@ static LCControlAppURLHandling LCHandleControlAppURL(NSURL *url, NSString** modi
 
 
 
-@implementation UIViewController(LiveContainerHook)
+@implementation UIViewController(IcContainerHook)
 
 - (UIInterfaceOrientationMask)hook___supportedInterfaceOrientations {
     if(LCOrientationLock == UIInterfaceOrientationLandscapeRight) {

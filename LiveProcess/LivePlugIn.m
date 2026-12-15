@@ -9,12 +9,12 @@
 #import <UIKit/UIKit.h>
 #import <Foundation/Foundation.h>
 #import <mach-o/dyld.h>
-#import "../LiveContainer/utils.h"
-#import "../LiveContainer/Tweaks/Tweaks.h"
+#import "../IcContainer/utils.h"
+#import "../IcContainer/Tweaks/Tweaks.h"
 #import "../SideStoreSupport/XPCServer.h"
-#import "../LiveContainer/LivePlugInSupport/PrivateXPC.h"
-#import "../LiveContainer/LivePlugInSupport/LivePlugInServer.h"
-#import "../LiveContainer/LCSharedUtils.h"
+#import "../IcContainer/LivePlugInSupport/PrivateXPC.h"
+#import "../IcContainer/LivePlugInSupport/LivePlugInServer.h"
+#import "../IcContainer/LCSharedUtils.h"
 
 @interface LivePlugInHandler : NSObject
 

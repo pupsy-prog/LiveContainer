@@ -6,8 +6,8 @@
 //  Copyright © 2025 SideStore. All rights reserved.
 //
 #include "XPCServer.h"
-#include "../LiveContainer/utils.h"
-#include "../LiveContainer/LCSharedUtils.h"
+#include "../IcContainer/utils.h"
+#include "../IcContainer/LCSharedUtils.h"
 @import UIKit;
 
 @interface SideStoreClient(Swift)

@@ -1,14 +1,13 @@
 //
 //  SideStoreHooks.m
-//  LiveContainer
+//  IcContainer
 //
 //  Created by s s on 2026/8/6.
 //
-#include "../LiveContainer/utils.h"
-#include "../LiveContainer/LCSharedUtils.h"
+#include "../IcContainer/utils.h"
+#include "../IcContainer/LCSharedUtils.h"
 #include "XPCServer.h"
 #import <sys/sysctl.h>
-#import <sys/utsname.h>
 @import UserNotifications;
 @import UIKit;
 
@@ -100,7 +99,7 @@ NSURL* SideStoreSource_hook_altStoreSourceURL(id self, SEL cmd) {
     static NSURL* sourceURL = nil;
     static dispatch_once_t onceToken;
     dispatch_once(&onceToken, ^{
-        sourceURL = [NSURL URLWithString:@"https://github.com/LiveContainer/LiveContainer/releases/download/1.0/apps_ss_lc.json"];
+        sourceURL = [NSURL URLWithString:@"https://github.com/LiveContainer/IcContainer/releases/download/1.0/apps_ss_lc.json"];
     });
     return sourceURL;
 }
@@ -148,12 +147,8 @@ static void SSInstallVersionWindow(UIWindowScene *windowScene)
     size_t size = 32;
     char iosBuild[32];
     sysctlbyname("kern.osversion", iosBuild, &size, NULL, 0);
-    
-    struct utsname systemInfo;
-    uname(&systemInfo);
-    
     bool isPhone = UIDevice.currentDevice.userInterfaceIdiom == UIUserInterfaceIdiomPhone;
-    NSString* allVersionString = [NSString stringWithFormat:isPhone ? @"LC %@, SS %@\niOS %@ (%s), %s" : @"LC %@, SS %@, iOS %@ (%s), %s", LCVersion, SSVersion, osVersion, iosBuild, systemInfo.machine];
+    NSString* allVersionString = [NSString stringWithFormat:isPhone ? @"LC %@, SS %@\niOS %@ (%s)" : @"LC %@, SS %@, iOS %@ (%s)", LCVersion, SSVersion, osVersion, iosBuild];
 
     UILabel* versionLabel = [UILabel new];
     versionLabel.translatesAutoresizingMaskIntoConstraints = NO;

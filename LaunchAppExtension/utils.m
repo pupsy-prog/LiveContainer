@@ -1,13 +1,13 @@
 //
 //  utils.m
-//  LiveContainer
+//  IcContainer
 //
 //  Created by s s on 2026/1/23.
 //
 @import Foundation;
 @import ObjectiveC;
-#import "../LiveContainer/UIKitPrivate.h"
-#import "../LiveContainer/utils.h"
+#import "../IcContainer/UIKitPrivate.h"
+#import "../IcContainer/utils.h"
 
 bool lsApplicationWorkspaceCanOpenURL(NSURL* url) {
     LSApplicationWorkspace* workspace = [PrivClass(LSApplicationWorkspace) defaultWorkspace];
